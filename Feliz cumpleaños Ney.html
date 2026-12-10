@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz cumpleaños Ney</title>
+<meta name="claude:search" content="Tarjeta de cumpleaños interactiva para Ney, que cumple 19 años. Un cielo nocturno con estrellas que se pueden tocar, un pastel de fresas con 19 velas para soplar y un minijuego de Taekwondo donde se patean estrellas y fresas para subir de cinturón. Estilo ilustrado, nocturno, rojo fresa y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gBerry" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff7186"/><stop offset=".6" stop-color="#ff3d5a"/><stop offset="1" stop-color="#b3132f"/></radialGradient>
+    <symbol id="berry" viewBox="0 0 40 46">
+      <path d="M20 44C9 40 2 28 4 18c1-6 8-9 16-9s15 3 16 9c2 10-5 22-16 26z" fill="url(#gBerry)"/>
+      <g fill="#ffe7a8"><circle cx="12" cy="20" r="1.2"/><circle cx="20" cy="17" r="1.2"/><circle cx="28" cy="20" r="1.2"/><circle cx="15" cy="28" r="1.2"/><circle cx="25" cy="28" r="1.2"/><circle cx="20" cy="36" r="1.2"/></g>
+      <path d="M20 12 8 7l7 1-3-6 8 5 8-5-3 6 7-1z" fill="#4fcf7a"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 2l5 12 13 1-10 9 3 13-11-7-11 7 3-13L2 15l13-1z" fill="#ffd66b"/></symbol>
+  </defs>
+</svg>
+
+
+
+<section class="band" id="sky">
+  <canvas id="sk" aria-label="Cielo con estrellas: toca para lanzar estrellas fugaces"></canvas>
+  <div class="hero">
+    <h1>Feliz cumpleaños, Ney</h1>
+    <div class="age" aria-label="19 años">19</div>
+  </div>
+  <div class="hint">Toca el cielo para pedir un deseo ✦ y baja para ver tu pastel</div>
+</section>
+
+<section class="band" id="cake">
+  <h2>Sopla tus 19 velas</h2>
+  <p class="lead">Toca cada llama para apagarla, o sopla todas de un solo golpe. No olvides pedir tu deseo antes.</p>
+  <div class="cakebox"><svg id="cakeSvg" viewBox="0 0 440 340" role="img" aria-label="Pastel de fresas con 19 velas"></svg></div>
+  <p id="count">19 velas encendidas</p>
+  <button id="blow">Soplar todas</button>
+  <div id="wish" aria-live="polite">
+    <p><strong>Ney:</strong>En este poquito tiempo que llevamos conociéndonos, me has demostrado que eres alguien espectacular, fuerte, capaz de conseguir grandes cosas; eres tierna, amable y una gran persona, desearía que no hubiera distancia entre los dos, porque realmente quisiera estar a tu lado. Feliz cumpleaños mi Ney, espero que todo lo que desees lo obtengas y que en este nuevo camino que recorres, aunque sea duro, venga con muchas cosas increíbles y bonitas para ti y que cumplas muchos más años feliz y contenta.
+Que nunca te falte alguien que te recuerde lo increíble que eres. Te mando un beso y un abrazote.
+
+    <p>Que nunca te falte alguien que te recuerde lo increíble que eres.</p>
+    <p>Te mando un beso y un abrazote.</p>
+    <p class="sig">Con mucho cariño, para ti ♥</p>
+  </div>
+</section>
+
+
+<section class="band" id="dojo">
+  <h2>Dojang de estrellas</h2>
+  <p class="lead">Patea (toca) las estrellas y las fresas antes de que caigan al tapete. Cada 8 puntos subes de cinturón. Tienes 30 segundos. ¡Kihap!</p>
+  <div class="hud"><span>Puntos: <span id="pts">0</span></span><span>Tiempo: <span id="time">30</span>s</span><span>Cinturón: <span id="beltName">Blanco</span><i class="belt" id="belt" style="background:#fff"></i></span></div>
+  <div class="arena" id="arena">
+    <div class="mat"></div>
+    <div id="over"><h3>¿Lista, Ney?</h3><p>Llega a cinturón negro para desbloquear una sorpresa.</p><button id="start">Empezar combate</button></div>
+  </div>
+</section>
+
+<canvas id="conf"></canvas>
+
+<script src="logica.js"></script>
+</body>
+</html>

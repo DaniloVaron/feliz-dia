@@ -20,7 +20,7 @@ button.ghost{background:transparent;border:2px solid var(--soft);color:var(--ink
 .hero h1{font-size:clamp(56px,13vw,132px);color:var(--ink);text-shadow:0 0 40px #ff3d5a66}
 .age{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:clamp(96px,26vw,240px);line-height:.9;color:var(--gold);text-shadow:0 0 30px #ffd66b88,0 0 80px #ffd66b44;animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{text-shadow:0 0 18px #ffd66b66,0 0 50px #ffd66b22}}
-.hint{position:absolute;bottom:24px;left:0;right:0;color:var(--soft);font-size:14px;pointer-events:none}
+.hint{position:absolute;left:0;right:0;color:var(--soft);font-size:14px;pointer-events:none}
 
 
 <!-- ESCENA 2: el pastel -->

@@ -75,7 +75,7 @@ function loop(t){if(!live)return;const dt=last?Math.min(3,(t-last)/16.7):1;last=
   drops=drops.filter(d=>!d.gone);requestAnimationFrame(loop)}
 function end(){live=false;clearTimeout(spawnT);clearInterval(timer);drops.forEach(d=>d.el.remove());drops=[];
   const b=belts[Math.min(5,Math.floor(pts/8))][0],black=pts>=40;
-  over.innerHTML=black?`<h3>¡Cinturón negro, Ney!</h3><p>${pts} patadas perfectas. Igual que en el tapete: disciplina, fuerza y corazón. Feliz cumpleaños número 19, campeona.</p><button id="start">Otra ronda</button>`
+  over.innerHTML=black?`<h3>¡Cinturón negro, Mi Ney!</h3><p>${pts} patadas perfectas. ¡Eres increible, como siempre te lo digo jeje!. Feliz cumpleaños número 19.</p><button id="start">Otra ronda</button>`
     :`<h3>¡Cinturón ${b.toLowerCase()}!</h3><p>Hiciste ${pts} puntos. Te faltan ${40-pts} para el negro. ¿Otra ronda?</p><button id="start">Otra ronda</button>`;
   over.style.display='grid';document.getElementById('start').addEventListener('click',start);if(black)party()}
 function start(){pts=0;left=30;ptsEl.textContent=0;timeEl.textContent=30;setBelt();over.style.display='none';live=true;last=0;

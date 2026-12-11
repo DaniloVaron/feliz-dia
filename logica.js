@@ -81,4 +81,21 @@ function end(){live=false;clearTimeout(spawnT);clearInterval(timer);drops.forEac
 function start(){pts=0;left=30;ptsEl.textContent=0;timeEl.textContent=30;setBelt();over.style.display='none';live=true;last=0;
   spawn();requestAnimationFrame(loop);timer=setInterval(()=>{left--;timeEl.textContent=left;if(left<=0)end()},1000)}
 document.getElementById('start').addEventListener('click',start);
+
+
+/* ---------- Bono ---------- */
+const flip=document.getElementById('flip'),[fFront,fBack]=flip.querySelectorAll('.face');
+const foods=['🍓','🍕','🍣','🍔','🌮','🍝','🍰','🍦','🍩','🥟','🍟','🧁'];
+const turn=()=>{const on=flip.classList.toggle('on');
+  flip.setAttribute('aria-pressed',on);fFront.setAttribute('aria-hidden',on);fBack.setAttribute('aria-hidden',!on);
+  flip.classList.remove('go');void flip.offsetWidth;flip.classList.add('go');
+  if(!on||reduce)return;
+  setTimeout(()=>{const b=flip.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+    burst(x,y,28,['#ff3d5a','#ffd66b','#4fcf7a','#fff','#ff9db0']);
+    for(let i=0;i<14;i++){const e=document.createElement('span'),a=Math.random()*6.28,d=130+Math.random()*120;
+      e.className='yum';e.textContent=foods[i%foods.length];
+      e.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-70}px;--r:${Math.random()*80-40}deg;animation-delay:${i*30}ms`;
+      document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}},480)};
+flip.addEventListener('click',turn);
+flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();turn()}});
 }

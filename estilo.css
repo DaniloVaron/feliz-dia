@@ -56,4 +56,41 @@ footer{padding:28px 16px 40px;text-align:center;color:var(--soft);font-size:14px
 #conf{position:fixed;inset:0;pointer-events:none;z-index:10;width:100%;height:100%}
 
 
+/* ESCENA 4: el bono */
+#bono{background:var(--bg);padding-bottom:clamp(64px,9vw,110px)}
+.flip{display:block;width:min(330px,84vw);aspect-ratio:3/4;margin:34px auto 0;padding:0;border-radius:24px;background:none;box-shadow:none;color:var(--ink);font-weight:inherit;perspective:1300px}
+.flip:active{transform:none;box-shadow:none}
+.flip-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.34,1.45,.5,1)}
+.flip:not(.on):hover .flip-in{transform:rotateY(-9deg) rotateX(4deg)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip.on:hover .flip-in{transform:rotateY(189deg) rotateX(4deg)}
+.flip.go{animation:lift 1.05s ease-in-out}
+@keyframes lift{45%{transform:translateY(-16px) scale(1.06)}}
+.face{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;padding:34px 30px;border-radius:24px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face::before{content:"";position:absolute;inset:12px;border-radius:16px;border:2px dashed #ffd66b66;pointer-events:none}
+.front{background:radial-gradient(120% 85% at 50% 0%,#4a1a4f 0,var(--bg2) 55%,var(--bg) 100%);border:2px solid #ffd66b99;box-shadow:0 20px 50px #000a,0 0 40px #ffd66b22,inset 0 0 50px #ffd66b14}
+.back{transform:rotateY(180deg);background:radial-gradient(#ffe7a855 1.4px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#ff6f87,var(--berry) 50%,#b3132f);border:2px solid #ffffff88;box-shadow:0 20px 50px #000a,0 0 50px #ff3d5a55}
+.back::before{border-color:#fff7}
+.notch{position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--bg)}
+.notch.l{left:-15px}.notch.r{right:-15px}
+.tag{font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.f-title{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(32px,9vw,42px);line-height:1.05;color:var(--gold);text-shadow:0 0 24px #ffd66b66;text-wrap:balance}
+.f-hint{position:absolute;bottom:26px;left:0;right:0;font-size:13px;color:var(--soft);animation:breathe 2.2s ease-in-out infinite}
+.back .f-hint{color:#fff;opacity:.85}
+@keyframes breathe{50%{opacity:.4}}
+.tw{position:absolute;width:18px;height:18px;animation:twinkle 2.4s ease-in-out infinite}
+.t1{top:30px;left:34px}.t2{top:58px;right:38px;width:12px;height:12px;animation-delay:.8s}.t3{bottom:70px;left:48px;width:14px;height:14px;animation-delay:1.5s}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.6) rotate(20deg)}}
+.fb{position:absolute;bottom:58px;right:34px;width:34px;height:40px;transform:rotate(14deg);filter:drop-shadow(0 4px 6px #0008)}
+.b-title{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(26px,7.4vw,34px);line-height:1.08;color:#fff;text-shadow:0 3px 0 #8f0f26;text-wrap:balance}
+.emojis{font-size:clamp(30px,9vw,38px);line-height:1.3;letter-spacing:.08em;filter:drop-shadow(0 4px 4px #0005)}
+.b-foot{font-weight:900;font-size:14px;color:#fff4d6}
+.shine{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 38%,#ffffff70 50%,transparent 62%);transform:translateX(-110%);pointer-events:none}
+.flip.go .shine{animation:shine 1s .4s ease-out}
+@keyframes shine{to{transform:translateX(110%)}}
+.yum{position:fixed;z-index:11;font-size:30px;pointer-events:none;animation:yum 1.3s ease-out both}
+@keyframes yum{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.15)}}
+
+footer{padding:28px 16px 40px;text-align:center;color:var(--soft);font-size:14px;background:var(--bg)}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:10;width:100%;height:100%}
 
